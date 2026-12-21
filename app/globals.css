@@ -2,20 +2,155 @@
   box-sizing: border-box;
 }
 
-html,
 body {
   margin: 0;
-  min-height: 100%;
-}
-
-body {
-  background: #f5f7fa;
-  color: #172033;
+  color: #222;
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
 }
 
-main {
+button,
+input,
+select {
+  font: inherit;
+}
+
+.queue-page {
+  max-width: 1000px;
   margin: 0 auto;
-  max-width: 960px;
-  padding: 48px 24px;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1,
+.page-header p,
+.queue-heading-row h2,
+.queue-heading-row p {
+  margin: 0;
+}
+
+.page-header p,
+.queue-heading-row p,
+.empty-message {
+  color: #555;
+}
+
+.section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #ccc;
+}
+
+.section h2 {
+  margin: 0 0 12px;
+}
+
+.request-form,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.request-form label,
+.filters label {
+  display: grid;
+  flex: 1 1 130px;
+  gap: 4px;
+}
+
+.request-form .title-field {
+  flex-basis: 240px;
+}
+
+input,
+select,
+button {
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+input,
+select {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.queue-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filters {
+  margin: 16px 0;
+}
+
+.filters label {
+  flex: 0 1 180px;
+}
+
+.message,
+.empty-message {
+  margin: 12px 0;
+}
+
+.error-message {
+  color: #a12626;
+}
+
+.success-message {
+  color: #246b36;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.queue-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.queue-table th,
+.queue-table td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  vertical-align: top;
+}
+
+.queue-table th {
+  color: #555;
+}
+
+@media (max-width: 600px) {
+  .queue-page {
+    padding: 16px;
+  }
+
+  .request-form label,
+  .request-form button {
+    width: 100%;
+  }
+
+  .queue-heading-row {
+    align-items: flex-start;
+  }
 }
