@@ -32,7 +32,7 @@ export async function GET() {
     return Response.json(result.rows);
   } catch {
     return Response.json(
-      { error: "Internal server error." },
+      { error: "Failed to retrieve agent capacity. Please try again later" },
       { status: 500 },
     );
   }

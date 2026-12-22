@@ -36,7 +36,7 @@ export async function GET() {
     return Response.json(result.rows);
   } catch {
     return Response.json(
-      { error: "Internal server error." },
+      { error: "Failed to retrieve requests. Please try again later." },
       { status: 500 },
     );
   }
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
     return Response.json(result.rows[0], { status: 201 });
   } catch {
     return Response.json(
-      { error: "Internal server error." },
+      { error: "Failed to create request. Please try again later." },
       { status: 500 },
     );
   }

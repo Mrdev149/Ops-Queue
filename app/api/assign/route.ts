@@ -27,7 +27,7 @@ export async function POST() {
     await ensureDatabase();
   } catch {
     return Response.json(
-      { error: "Internal server error." },
+      { error: "Unable to initialize the database. Please try again later." },
       { status: 500 },
     );
   }
@@ -106,7 +106,7 @@ export async function POST() {
       await client.query("ROLLBACK");
     }
     return Response.json(
-      { error: "Internal server error." },
+      { error: "Failed to process request assignments. Please try again later." },
       { status: 500 },
     );
   } finally {
